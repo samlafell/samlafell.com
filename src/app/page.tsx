@@ -88,12 +88,8 @@ export default function Home() {
             
             <div className="hero-stats">
               <div className="stat-item">
-                <span className="stat-num">5+</span>
+                <span className="stat-num">6.5+</span>
                 <span className="stat-label">Years Experience</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-num">PB+</span>
-                <span className="stat-label">Data Architected</span>
               </div>
               <div className="stat-item">
                 <span className="stat-num">40%</span>

@@ -85,7 +85,7 @@ export interface Achievement {
 // Writing (Optional)
 export interface Article {
   title: string;
-  platform: 'Medium' | 'Dev.to' | 'Personal' | 'LinkedIn' | 'Other';
+  platform: 'Substack' | 'Medium' | 'Dev.to' | 'Personal' | 'LinkedIn' | 'Other';
   url: string;
   publishedDate: string;
   readTime?: string;
@@ -114,6 +114,13 @@ export interface NavItem {
   href: string;
 }
 
+// Education
+export interface Education {
+  degree: string;
+  school: string;
+  year: string;
+}
+
 // Complete Site Content
 export interface SiteContent {
   profile: ProfileData;
@@ -124,6 +131,8 @@ export interface SiteContent {
   projects: ProjectSectionData;
   experience: ExperienceSectionData;
   articles: Article[];
+  education: Education[];
+  languages: string[];
   contact: ContactData;
   navigation: NavItem[];
 }

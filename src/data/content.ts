@@ -29,13 +29,13 @@ export const siteContent: SiteContent = {
   ],
 
   about: {
-    headline: "Data Engineer with 5+ years of experience building and optimizing data pipelines across enterprise environments.",
+    headline: "Data Engineer with 6.5+ years of experience building and optimizing data pipelines across enterprise environments.",
     paragraphs: [
       "I specialize in translating complex business problems into scalable architectures leveraging Python, cloud services, and modern data platforms. My background spans Solutions Architecture, Data Science, and Analytics Engineering, with a proven track record in marketing analytics, AI implementation, and architectural governance.",
     ],
     bullets: [
       "Cloud-native data architectures (Snowflake, AWS, Azure)",
-      "AI-enabled FinOps & automation solutions",
+      "Open lakehouse architectures (Iceberg, Horizon Catalog)",
       "Scalable ETL/ELT pipeline design",
     ],
   },
@@ -84,29 +84,20 @@ export const siteContent: SiteContent = {
 
   certifications: [
     {
-      name: "Snowflake Advanced Architect",
+      // Verified via Accredible: issued to Samuel LaFell 2025-10-24, expires 2027-10-24
+      name: "SnowPro Advanced: Architect",
       issuer: "Snowflake",
-      dateObtained: "2024-10",
-      credentialUrl: "https://www.credly.com/badges/your-badge",
+      dateObtained: "2025-10",
+      expirationDate: "2027-10",
+      credentialUrl: "https://achieve.snowflake.com/87350f3d-6de8-4ef7-944b-d8710aad5bea",
     },
     {
-      name: "Snowflake SnowPro Core Certification",
+      // Verified via Accredible: issued to Samuel LaFell 2024-11-27, expires 2028-12-09
+      name: "SnowPro Core",
       issuer: "Snowflake",
-      dateObtained: "2023-06",
-      credentialUrl: "https://www.credly.com/badges/your-badge",
-    },
-    {
-      name: "AWS Solutions Architect – Professional",
-      issuer: "Amazon Web Services",
-      dateObtained: "2024-01",
-      expirationDate: "2027-01",
-      credentialUrl: "https://aws.amazon.com/verification",
-    },
-    {
-      name: "Databricks Certified Data Engineer Associate",
-      issuer: "Databricks",
-      dateObtained: "2024-02",
-      credentialUrl: "https://credentials.databricks.com/your-credential",
+      dateObtained: "2024-11",
+      expirationDate: "2028-12",
+      credentialUrl: "https://achieve.snowflake.com/ac1d6f5b-1c33-42aa-b5d0-ba9d090c79e7",
     },
   ],
 
@@ -114,18 +105,8 @@ export const siteContent: SiteContent = {
     subhead: "Selected systems and initiatives designed for scale and real-world impact.",
     entries: [
       {
-        title: "AI-Enabled FinOps System",
-        description: "Designed and led the architecture for an enterprise-wide cloud cost visibility platform at Snowflake. Integrated human-in-the-loop workflows and governance controls to drive better decision-making.",
-        type: "Data Platform",
-        techStack: ["Snowflake", "Snowpark", "Python", "AI/ML"],
-        scale: "Enterprise-wide",
-        impact: "Improved cost visibility and decision-making for leadership",
-        isPublic: false,
-        featured: true,
-      },
-      {
         title: "Saturdata Podcast",
-        description: "Creator and host of Saturdata, a podcast and platform focused on data engineering and analytics lessons for newcomers to the field.",
+        description: "Co-creator and co-host of Saturdata (since May 2025), a podcast and platform focused on data engineering and analytics lessons for newcomers to the field.",
         type: "Education",
         techStack: ["Content Creation", "Community Building"],
         liveUrl: "https://saturdata.github.io/",
@@ -134,12 +115,12 @@ export const siteContent: SiteContent = {
       },
       {
         title: "Full Stack Data Workshop",
-        description: "Designed and taught RTP’s only Learn & Build-style data workshops, covering end-to-end Data Engineering and Analytics curriculum.",
+        description: "Created and taught in-person, learn-and-build data workshops (Jan–Jun 2024) covering data engineering and analytics for newcomers to the field.",
         type: "Education",
         techStack: ["Python", "SQL", "Data Modeling", "ETL"],
-        scale: "Local Community",
-        impact: "Taught 20+ newcomers foundational data skills",
-        isPublic: false,
+        scale: "Raleigh, in person",
+        liveUrl: "https://blog.samlafell.com/p/introducing-the-full-stack-data-workshop",
+        isPublic: true,
         featured: true,
       },
     ]
@@ -151,24 +132,47 @@ export const siteContent: SiteContent = {
       {
         company: "Snowflake",
         companyUrl: "https://snowflake.com",
-        role: "Solutions Architect",
-        startDate: "2024-10",
+        role: "Data Platform Architect, Acquisitions: US East & LATAM",
+        startDate: "2026-06",
         location: "Menlo Park, CA (Remote)",
         achievements: [
           {
-            description: "Built multi-threaded Snowflake functions for PGP decryption and GZIP decompression leveraging Snowpark Python",
-            metric: "Optimized Ingestion",
+            description: "Design architectures for customers to ingest data into Snowflake with Openflow, across all clouds and on-prem deployments and their networking setups",
+            metric: "Multi-cloud Ingestion",
           },
           {
-            description: "Guided large-scale Java/Oracle Exadata migrations to Snowflake for major enterprise clients",
-            metric: "Enterprise Migration",
-          },
-          {
-            description: "Developed internal Cursor IDE training and dbt platform migration frameworks for Professional Services leadership",
-            metric: "Architectural Governance",
+            description: "Advise clients on Iceberg best practices and Snowflake Horizon Catalog, testing implementations across clouds and federating the catalog with other compute engines",
+            metric: "Open Lakehouse",
           },
         ],
-        techStack: ["Snowflake", "Snowpark", "Python", "Java", "Oracle", "dbt"],
+        techStack: ["Snowflake", "Openflow", "Apache Iceberg", "Horizon Catalog"],
+      },
+      {
+        company: "Snowflake",
+        companyUrl: "https://snowflake.com",
+        role: "Solutions Architect",
+        startDate: "2024-10",
+        endDate: "2026-05",
+        location: "Menlo Park, CA (Remote)",
+        achievements: [
+          {
+            description: "Designed and tested ingestion patterns (Parquet, JSON, Iceberg; internal and external tables) to find the optimal loading approach for each data type",
+            metric: "Ingestion Patterns",
+          },
+          {
+            description: "Built Snowpark POCs for a Canadian data services company, including multi-threaded functions that decrypt PGP and decompress GZIP files, and guided its Java/Oracle Exadata migration to Snowflake",
+            metric: "Migration",
+          },
+          {
+            description: "Built Cortex Agent chatbots for multiple clients on Snowflake's semantic layer (Semantic Views, Agent API)",
+            metric: "AI Agents",
+          },
+          {
+            description: "Created Cursor IDE training, a dbt platform migration deck, and feature-adoption trackers for Professional Services leadership",
+            metric: "Enablement",
+          },
+        ],
+        techStack: ["Snowflake", "Snowpark", "Python", "Cortex Agents", "Iceberg", "dbt"],
       },
       {
         company: "IQVIA",
@@ -179,11 +183,11 @@ export const siteContent: SiteContent = {
         location: "Bridgewater, NJ (Remote)",
         achievements: [
           {
-            description: "Reengineered legacy Scala/Hadoop backend into efficient Snowpark Python processes",
+            description: "Reengineered a Scala backend on a Hadoop (Hive) edge node into Snowflake stored procedures and Snowpark Python, orchestrated with Automic",
             metric: "40% Runtime Reduction",
           },
           {
-            description: "Architected a new data model from source systems with strict typing and 80+ pages of specification documentation",
+            description: "Wrote 80+ pages of pipeline specifications before build and contributed to a new data model with clearer names and stricter typing",
             metric: "Data Quality",
           },
           {
@@ -194,7 +198,7 @@ export const siteContent: SiteContent = {
         techStack: ["Scala", "Hadoop", "Hive", "Snowflake", "Snowpark", "Python"],
       },
       {
-        company: "Ameriprise Financial",
+        company: "Ameriprise Financial (Apex Systems contract)",
         companyUrl: "https://ameriprise.com",
         role: "Data Science Manager",
         startDate: "2023-02",
@@ -221,8 +225,8 @@ export const siteContent: SiteContent = {
         location: "Allentown, PA (Remote)",
         achievements: [
           {
-            description: "Led a team of three to design a Python-based statistical clustering solution for critical infrastructure optimization",
-            metric: "Statistical Testing",
+            description: "Co-designed a Python solution and mentored three data scientists recommending covered-conductor locations with statistical testing, clustering, and time-series analysis in Databricks",
+            metric: "Mentorship",
           },
           {
             description: "Standardized engineering practices including Cookiecutter, pre-commit hooks, and unit testing across the DS team",
@@ -253,17 +257,17 @@ export const siteContent: SiteContent = {
       {
         company: "Terminix",
         companyUrl: "https://terminix.com",
-        role: "Data Scientist",
+        role: "Marketing Data Scientist",
         startDate: "2020-07",
         endDate: "2022-01",
         location: "Memphis, TN (Remote)",
         achievements: [
           {
-            description: "Discovered $30M in overstated revenue through deep SQL audit, saving $2.3M in annual ad spend",
-            metric: "$2.3M Annual Savings",
+            description: "Found $30M in overstated LTV by optimizing a 1,000-line SQL query and uncovering misaligned assumptions, saving over $2M a year in marketing spend",
+            metric: "$2M+ Annual Savings",
           },
           {
-            description: "Built time-series forecasting models using Facebook's Prophet to guide digital strategy and indexed demand data",
+            description: "Built Power BI dashboards on indexed Google demand data, with Prophet time-series forecasts, to guide digital strategy",
             metric: "Strategic Analytics",
           },
         ],
@@ -272,7 +276,49 @@ export const siteContent: SiteContent = {
     ]
   },
 
-  articles: [],
+  education: [
+    {
+      degree: "M.S. in Analytics",
+      school: "Institute for Advanced Analytics, NC State University",
+      year: "2020",
+    },
+    {
+      degree: "B.A. in Communication; B.A. in Foreign Languages & Literatures",
+      school: "NC State University",
+      year: "2018",
+    },
+  ],
+
+  // From LinkedIn
+  languages: ["English (native)", "Spanish (full professional)"],
+
+  // From https://blog.samlafell.com/feed (Dancing with Data, Substack)
+  articles: [
+    {
+      title: "Why Security, Privacy, and Governance are the future for data ICs",
+      platform: "Substack",
+      url: "https://blog.samlafell.com/p/why-security-privacy-and-governance",
+      publishedDate: "2026-02-02",
+    },
+    {
+      title: "Announcing... Saturdata!",
+      platform: "Substack",
+      url: "https://blog.samlafell.com/p/announcing-saturdata",
+      publishedDate: "2025-08-18",
+    },
+    {
+      title: "I thought I knew better: another wasted night with Cursor and Claude",
+      platform: "Substack",
+      url: "https://blog.samlafell.com/p/i-thought-i-knew-better-another-wasted",
+      publishedDate: "2025-06-04",
+    },
+    {
+      title: "Let's use MCP: No fluff approach for Developers and Engineers",
+      platform: "Substack",
+      url: "https://blog.samlafell.com/p/lets-use-mcp-no-fluff-approach-for",
+      publishedDate: "2025-05-27",
+    },
+  ],
 
   contact: {
     email: "datasolutions@samlafell.com",
