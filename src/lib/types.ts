@@ -1,80 +1,20 @@
-// Profile
-export interface ProfileData {
+export interface Profile {
   name: string;
-  pronouns?: string;
-  tagline: string;
-  valueStatement?: string;
-  location?: string;
-  timezone?: string;
-  avatarUrl: string;
-}
-
-// Social Links
-export interface SocialLink {
-  platform: 'github' | 'linkedin' | 'twitter' | 'youtube' | 'email' | 'website';
-  url: string;
-  label: string;
-}
-
-// Skills - Categorized for recruiter scanning
-export interface SkillCategory {
-  name: string;
-  icon?: string;
-  skills: Skill[];
-}
-
-export interface Skill {
-  name: string;
-  icon?: string;
-  proficiency?: 'familiar' | 'proficient' | 'expert';
-}
-
-// Certifications
-export interface Certification {
-  name: string;
-  issuer: string;
-  issuerLogo?: string;
-  dateObtained: string;
-  expirationDate?: string;
-  credentialUrl?: string;
-  credentialId?: string;
-}
-
-// Projects - Extended for Data Engineering context
-export interface ProjectSectionData {
-  subhead?: string;
-  entries: Project[];
-}
-
-export interface Project {
-  title: string;
-  description: string;
-  type: 'ETL Pipeline' | 'Data Warehouse' | 'Streaming' | 'Analytics' | 'ML Pipeline' | 'Data Platform' | 'Education' | 'Other';
-  techStack: string[];
-  scale?: string;
-  impact?: string;
-  repoUrl?: string;
-  liveUrl?: string;
-  isPublic: boolean;
-  featured?: boolean;
-}
-
-// Experience - With quantified metrics
-export interface ExperienceSectionData {
-  subhead?: string;
-  entries: Experience[];
-}
-
-export interface Experience {
-  company: string;
-  companyLogo?: string;
-  companyUrl?: string;
   role: string;
-  startDate: string;
-  endDate?: string; // undefined = "Present"
-  location?: string;
-  achievements: Achievement[];
-  techStack?: string[];
+  /** Hero paragraph. `{blog}` is replaced with a link to the blog. */
+  lede: string;
+  location: string;
+  resumeUrl: string;
+}
+
+export interface Link {
+  label: string;
+  url: string;
+}
+
+export interface Strength {
+  title: string;
+  body: string;
 }
 
 export interface Achievement {
@@ -82,83 +22,73 @@ export interface Achievement {
   metric?: string;
 }
 
-// Writing (Optional)
+export interface Experience {
+  company: string;
+  companyUrl?: string;
+  role: string;
+  /** YYYY-MM */
+  startDate: string;
+  /** YYYY-MM; omitted = current role */
+  endDate?: string;
+  location?: string;
+  /** One line shown on the page */
+  summary: string;
+  /** Full résumé bullets, kept for reference and future detail views */
+  achievements: Achievement[];
+  techStack?: string[];
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  /** YYYY-MM */
+  dateObtained: string;
+  /** YYYY-MM */
+  expirationDate?: string;
+  credentialUrl: string;
+}
+
+export interface Project {
+  title: string;
+  kind: string;
+  description: string;
+  dates: string;
+  link?: Link;
+}
+
 export interface Article {
   title: string;
-  platform: 'Substack' | 'Medium' | 'Dev.to' | 'Personal' | 'LinkedIn' | 'Other';
   url: string;
+  /** YYYY-MM-DD */
   publishedDate: string;
-  readTime?: string;
-  description?: string;
 }
 
-// About Section
-export interface AboutData {
-  headline: string;
-  paragraphs: string[];
-  bullets?: string[];  // Optional capability bullets for hero section
-}
-
-// Contact
-export interface ContactData {
-  email: string;
-  calendlyUrl?: string;
-  ctaText: string;
-  headline: string;
-  description: string;
-}
-
-// Navigation
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-// Education
 export interface Education {
   degree: string;
   school: string;
   year: string;
 }
 
-// Complete Site Content
 export interface SiteContent {
-  profile: ProfileData;
-  socials: SocialLink[];
-  about: AboutData;
-  skillCategories: SkillCategory[];
+  profile: Profile;
+  blog: {
+    name: string;
+    url: string;
+    feedUrl: string;
+    subscribeUrl: string;
+  };
+  strengths: Strength[];
+  tools: string[];
+  experience: Experience[];
   certifications: Certification[];
-  projects: ProjectSectionData;
-  experience: ExperienceSectionData;
+  projects: Project[];
+  /** Fallback when the blog feed can't be fetched at build time */
   articles: Article[];
   education: Education[];
   languages: string[];
-  contact: ContactData;
-  navigation: NavItem[];
-}
-
-// Redesign Artifacts
-export interface Artifact {
-  id: string;
-  styleName: string;
-  html: string;
-  status: 'streaming' | 'complete' | 'error';
-}
-
-export interface Session {
-  id: string;
-  prompt: string;
-  timestamp: number;
-  artifacts: Artifact[];
-}
-
-export interface ComponentVariation {
-  name: string;
-  html: string;
-}
-
-export interface LayoutOption {
-  name: string;
-  css: string;
-  previewHtml: string;
+  contact: {
+    email: string;
+    blurb: string;
+    links: Link[];
+  };
 }

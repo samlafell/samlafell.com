@@ -1,112 +1,47 @@
-# Sam LaFell | Data Engineer Portfolio
+# samlafell.com
 
+Personal site for Sam LaFell: a quiet, single-column résumé page with light and dark themes.
 
-## Design Philosophy
+## Stack
 
-- **Clean & Minimal** - No heavy cards or borders, content breathes
-- **Two-Column Layout** - Sticky sidebar on left, scrolling content on right
-- **Mouse-Follow Spotlight** - Subtle gradient that follows your cursor
-- **Typography-First** - Content hierarchy through text weight and color
-- **Inline Tech Tags** - Unobtrusive teal badges for technologies
+- Next.js 16 (App Router), React 19, TypeScript
+- Plain CSS (`src/app/globals.css`) with system fonts; no UI libraries
+- Deployed on Cloudflare Pages (`npm run pages:build`)
 
-## Tech Stack
-
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript
-- **Styling**: TailwindCSS v4
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Fonts**: Geist Sans & Geist Mono
-
-## Getting Started
+## Develop
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
+npm run dev     # http://localhost:3000
 npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view your portfolio.
-
-## Project Structure
+## Where things live
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx      # Root layout with fonts, metadata
-│   ├── page.tsx        # Main page with spotlight effect
-│   └── globals.css     # Theme colors and utility classes
+│   ├── layout.tsx       # Metadata and the no-flash theme script
+│   ├── page.tsx         # The page: hero, strengths, experience, certifications,
+│   │                    # writing, projects, education, contact
+│   └── globals.css      # Theme tokens and all styles
 ├── components/
-│   ├── layout/
-│   │   └── Sidebar.tsx # Sticky left sidebar (name, nav, socials)
-│   └── sections/
-│       ├── About.tsx   # Bio paragraphs
-│       ├── Experience.tsx # Work history with achievements
-│       └── Projects.tsx   # Featured projects
+│   ├── Entry.tsx        # Shared row: title · subtitle, dates/link, one line of text
+│   └── ThemeToggle.tsx  # Light/dark switch (the only client component)
 ├── data/
-│   └── content.ts      # All portfolio content (edit this!)
-├── hooks/
-│   └── useScrollSpy.ts # Active section detection
+│   └── content.ts       # All site text. Edit this.
 └── lib/
-    ├── types.ts        # TypeScript interfaces
-    └── utils.ts        # Helper functions
+    ├── feed.ts          # Pulls the latest posts from blog.samlafell.com/feed at build time
+    ├── theme.ts         # Inline script that applies the saved/system theme before paint
+    ├── types.ts
+    └── utils.ts         # Date formatting
+public/
+└── resume.pdf           # Public résumé (no phone number)
 ```
 
-## Customization
+## Updating content
 
-### 1. Update Your Content
-
-Edit `src/data/content.ts` to update:
-
-- **Profile**: Name, tagline, location
-- **Socials**: GitHub, LinkedIn, email
-- **About**: Bio paragraphs
-- **Experience**: Jobs with achievements and tech stacks
-- **Projects**: Featured work with impact metrics
-
-### 2. Color Palette
-
-The design uses a deep slate blue palette. Edit `src/app/globals.css`:
-
-```css
-:root {
-  --background: #0f172a;      /* Deep slate blue */
-  --text-primary: #e2e8f0;    /* Light slate */
-  --text-secondary: #94a3b8;  /* Medium slate */
-  --text-muted: #64748b;      /* Muted slate */
-  --accent: #5eead4;          /* Teal accent */
-}
-```
-
-### 3. Sections
-
-The portfolio currently shows:
-- **About** - Your bio
-- **Experience** - Work history with metrics and tech tags
-- **Projects** - Featured projects with impact
-
-You can add more sections by creating new components in `src/components/sections/`.
-
-## Deployment
-
-### Vercel (Recommended)
-
-1. Push to GitHub
-2. Import on [Vercel](https://vercel.com)
-3. Deploy with default settings
-
-## Credits
-
-Design inspired by [Brittany Chiang](https://brittanychiang.com/)
-
-Built with:
-- [Next.js](https://nextjs.org)
-- [TailwindCSS](https://tailwindcss.com)
-- [Framer Motion](https://www.framer.com/motion)
-- [Lucide Icons](https://lucide.dev)
-- [Geist Font](https://vercel.com/font)
+- **Text, jobs, certifications, projects**: `src/data/content.ts`. Each job has a one-line `summary` (shown) and the full résumé `achievements` (kept for reference).
+- **Blog posts** update on every build from the RSS feed. `articles` in `content.ts` is the fallback if the feed is unreachable.
+- **Résumé**: replace `public/resume.pdf`. Remove the phone number first.
+- **Years of experience** appear in the `lede` in `content.ts`.

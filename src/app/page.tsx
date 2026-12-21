@@ -1,245 +1,167 @@
-'use client';
+import Entry from '@/components/Entry';
+import ThemeToggle from '@/components/ThemeToggle';
+import { siteContent as c } from '@/data/content';
+import { getLatestPosts } from '@/lib/feed';
+import { monthYear, yearRange } from '@/lib/utils';
 
-import React, { useState, useEffect } from 'react';
-import DottedGlowBackground from '@/components/DottedGlowBackground';
-import { 
-    CodeIcon, 
-    SparklesIcon, 
-    ArrowRightIcon, 
-    PipelineIcon, 
-    CloudIcon,
-    TerminalIcon,
-    MailIcon,
-    GitHubIcon,
-    LinkedInIcon
-} from '@/components/Icons';
-import { siteContent } from '@/data/content';
+// Fully static: the blog feed is read once per build.
+export const dynamic = 'force-static';
 
-export default function Home() {
-  const [scrolled, setScrolled] = useState(false);
+const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-  // Scroll listener for navbar transparency
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+export default async function Home() {
+  const posts = await getLatestPosts(c.blog.feedUrl, c.articles);
+  const [ledeBefore, ledeAfter] = c.profile.lede.split('{blog}');
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    };
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: c.profile.name,
+    url: 'https://www.samlafell.com',
+    jobTitle: c.experience[0].role,
+    worksFor: { '@type': 'Organization', name: c.experience[0].company },
+    address: { '@type': 'PostalAddress', addressLocality: 'Raleigh', addressRegion: 'NC' },
+    sameAs: c.contact.links.map((l) => l.url),
   };
 
-  const githubUrl = siteContent.socials.find(s => s.platform === 'github')?.url || 'https://github.com';
-  const linkedinUrl = siteContent.socials.find(s => s.platform === 'linkedin')?.url || 'https://linkedin.com';
-
   return (
-    <>
-      <DottedGlowBackground 
-          gap={24} 
-          radius={1.5} 
-          color="rgba(255, 255, 255, 0.03)" 
-          glowColor="rgba(56, 189, 248, 0.15)" 
-          speedScale={0.3} 
-      />
+    <div className="wrap">
+      <a className="skip" href="#top">Skip to content</a>
 
-      {/* Navigation */}
-      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <div className="nav-container">
-          <div className="brand">
-            <span className="cursor-blink">_</span>{siteContent.profile.name.split(' ')[0].toUpperCase()}.DATA
-          </div>
-          <div className="nav-links">
-            <button onClick={() => scrollToSection('about')}>About</button>
-            <button onClick={() => scrollToSection('experience')}>Experience</button>
-            <button onClick={() => scrollToSection('projects')}>Work</button>
-            <button className="cta-btn" onClick={() => scrollToSection('contact')}>Contact</button>
-          </div>
+      <header>
+        <a className="wordmark" href="#top">{c.profile.name}</a>
+        <nav aria-label="Sections">
+          <a href="#experience">Experience</a>
+          <a href="#writing">Writing</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <ThemeToggle />
+        </nav>
+      </header>
+
+      <main id="top">
+        <div className="hero">
+          <h1>{c.profile.name}</h1>
+          <p className="role">{c.profile.role}</p>
+          <p className="lede">
+            {ledeBefore}
+            <a href={c.blog.url} {...external}>{c.blog.name}</a>
+            {ledeAfter}
+          </p>
+          <p>
+            <a className="button" href={c.blog.url} {...external}>Read my writing →</a>
+            <a className="quiet-link" href={c.profile.resumeUrl}>Résumé (PDF)</a>
+          </p>
         </div>
-      </nav>
 
-      <main className="portfolio-container">
-        
-        {/* Hero Section */}
-        <section id="hero" className="hero-section">
-          <div className="hero-content">
-            <div className="terminal-badge">
-              <TerminalIcon /> <span>{siteContent.profile.tagline}</span>
+        <section id="strengths" aria-labelledby="strengths-h">
+          <h2 id="strengths-h">What I&apos;m good at</h2>
+          {c.strengths.map((s) => (
+            <div className="strength" key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
             </div>
-            <h1>
-              Turning Raw Noise into <br />
-              <span className="gradient-text">Scalable Intelligence.</span>
-            </h1>
-            <p className="hero-sub">
-              {siteContent.about.headline}
-            </p>
-            <div className="hero-actions">
-              <button className="primary-btn" onClick={() => scrollToSection('projects')}>
-                View Case Studies <ArrowRightIcon />
-              </button>
-              <button className="secondary-btn" onClick={() => scrollToSection('experience')}>
-                <CodeIcon /> View Experience
-              </button>
-            </div>
-            
-            <div className="hero-stats">
-              <div className="stat-item">
-                <span className="stat-num">6.5+</span>
-                <span className="stat-label">Years Experience</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-num">40%</span>
-                <span className="stat-label">Efficiency Gains</span>
-              </div>
-            </div>
-          </div>
+          ))}
+          <p className="tools">{c.tools.join(' · ')}</p>
         </section>
 
-        {/* About Section */}
-        <section id="about" className="about-section">
-          <div className="section-header">
-            <h2>About</h2>
-            <p>Architecting the future of data platforms.</p>
-          </div>
-          <div className="about-content">
-            {siteContent.about.paragraphs.map((p, i) => (
-              <p key={i} className="mb-4 text-text-secondary leading-relaxed text-lg">
-                {p}
-              </p>
+        <section id="experience" aria-labelledby="experience-h">
+          <h2 id="experience-h">Experience</h2>
+          {c.experience.map((job) => (
+            <Entry
+              key={`${job.company}-${job.startDate}`}
+              title={job.company}
+              subtitle={job.role}
+              aside={yearRange(job.startDate, job.endDate)}
+            >
+              {job.summary}
+            </Entry>
+          ))}
+        </section>
+
+        <section id="certifications" aria-labelledby="certifications-h">
+          <h2 id="certifications-h">Certifications</h2>
+          {c.certifications.map((cert) => (
+            <Entry
+              key={cert.name}
+              title={<a href={cert.credentialUrl} {...external}>{cert.name}</a>}
+              subtitle={cert.issuer}
+              aside={monthYear(cert.dateObtained)}
+            />
+          ))}
+        </section>
+
+        <section id="writing" aria-labelledby="writing-h">
+          <h2 id="writing-h">Writing</h2>
+          <p className="section-intro">
+            Essays on data engineering, AI tooling, and the craft of working with data at{' '}
+            <a href={c.blog.url} {...external}>{c.blog.name}</a>. Recent posts:
+          </p>
+          <ul className="posts">
+            {posts.map((p) => (
+              <li key={p.url}>
+                <a href={p.url} {...external}>{p.title}</a>
+                <span className="post-date">{monthYear(p.publishedDate)}</span>
+              </li>
             ))}
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {siteContent.about.bullets?.map((bullet, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-accent-color" />
-                  <span className="text-text-secondary">{bullet}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          </ul>
+          <a className="ghost" href={c.blog.subscribeUrl} {...external}>Subscribe to the newsletter →</a>
         </section>
 
-        {/* Skills Section */}
-        <section id="skills" className="skills-section">
-          <div className="section-header">
-            <h2>Technical Arsenal</h2>
-            <p>Built for scale, speed, and reliability.</p>
-          </div>
-          <div className="skills-grid">
-            {siteContent.skillCategories.slice(0, 3).map((category, idx) => (
-              <div key={category.name} className="skill-card">
-                <div className="skill-icon">
-                  {idx === 0 ? <CodeIcon /> : idx === 1 ? <PipelineIcon /> : <CloudIcon />}
-                </div>
-                <h3>{category.name}</h3>
-                <div className="tag-container">
-                  {category.skills.map(s => <span key={s.name} className="tag">{s.name}</span>)}
-                </div>
-              </div>
+        <section id="projects" aria-labelledby="projects-h">
+          <h2 id="projects-h">Projects</h2>
+          {c.projects.map((p) => (
+            <Entry
+              key={p.title}
+              title={p.title}
+              subtitle={p.kind}
+              aside={
+                <>
+                  {p.dates}
+                  {p.link && (
+                    <>
+                      {' · '}
+                      <a href={p.link.url} {...external}>{p.link.label}</a>
+                    </>
+                  )}
+                </>
+              }
+            >
+              {p.description}
+            </Entry>
+          ))}
+        </section>
+
+        <section id="education" aria-labelledby="education-h">
+          <h2 id="education-h">Education</h2>
+          {c.education.map((e) => (
+            <Entry key={e.degree} title={e.degree} aside={e.year}>
+              {e.school}
+            </Entry>
+          ))}
+          <p className="tools">Languages: {c.languages.join(' · ')}</p>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-h">
+          <h2 id="contact-h">Contact</h2>
+          <p>{c.contact.blurb}</p>
+          <p className="contact-links">
+            <a href={`mailto:${c.contact.email}`}>{c.contact.email}</a>
+            {c.contact.links.map((l) => (
+              <span key={l.url}>
+                {' · '}
+                <a href={l.url} {...external}>{l.label}</a>
+              </span>
             ))}
-          </div>
+          </p>
         </section>
-
-        {/* Experience Section */}
-        <section id="experience" className="experience-section">
-          <div className="section-header">
-            <h2>Professional Journey</h2>
-            <p>Delivering measurable impact at enterprise scale.</p>
-          </div>
-          <div className="projects-list">
-            {siteContent.experience.entries.map((exp, idx) => (
-              <div key={idx} className="project-card">
-                <div className="project-content">
-                  <div className="project-header">
-                    <h3>{exp.company}</h3>
-                    <span className="role-badge">{exp.role}</span>
-                  </div>
-                  <p className="mb-4 text-sm text-text-secondary">{exp.startDate} — {exp.endDate || 'Present'}</p>
-                  <ul className="mb-6 space-y-2">
-                    {exp.achievements.map((ach, i) => (
-                      <li key={i} className="text-text-secondary text-sm flex gap-2">
-                        <span className="text-accent-color mt-1">▹</span>
-                        <span>{ach.description} {ach.metric && <span className="text-accent-color font-semibold">[{ach.metric}]</span>}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="project-stack">
-                    {exp.techStack?.map(t => <span key={t} className="tech-pill">{t}</span>)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Projects Section */}
-        <section id="projects" className="projects-section">
-          <div className="section-header">
-            <h2>Selected Engineering</h2>
-            <p>Solving complex data problems with elegant architecture.</p>
-          </div>
-          <div className="projects-list">
-            {siteContent.projects.entries.map((project, idx) => (
-              <div key={idx} className="project-card" onClick={() => project.liveUrl && window.open(project.liveUrl, '_blank')}>
-                <div className="project-content">
-                  <div className="project-header">
-                    <h3>{project.title}</h3>
-                    <span className="role-badge">{project.type}</span>
-                  </div>
-                  <p>{project.description}</p>
-                  <div className="metrics-list">
-                    {project.impact && (
-                      <div className="metric-item">
-                        <SparklesIcon /> {project.impact}
-                      </div>
-                    )}
-                    {project.scale && (
-                      <div className="metric-item">
-                        <SparklesIcon /> {project.scale}
-                      </div>
-                    )}
-                  </div>
-                  <div className="project-stack">
-                    {project.techStack.map(t => <span key={t} className="tech-pill">{t}</span>)}
-                  </div>
-                </div>
-                {project.liveUrl && (
-                  <div className="project-action">
-                    <ArrowRightIcon />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section id="contact" className="contact-section">
-          <div className="contact-wrapper">
-            <h2>Let's Build Something Scalable</h2>
-            <p>{siteContent.contact.description}</p>
-            <div className="contact-links">
-               <a href={`mailto:${siteContent.contact.email}`} className="contact-btn">
-                 <MailIcon /> Email Me
-               </a>
-               <a href={githubUrl} target="_blank" rel="noreferrer" className="contact-btn secondary">
-                 <GitHubIcon /> GitHub
-               </a>
-               <a href={linkedinUrl} target="_blank" rel="noreferrer" className="contact-btn secondary">
-                 <LinkedInIcon /> LinkedIn
-               </a>
-            </div>
-          </div>
-        </section>
-        
-        <footer className="site-footer">
-          <p>© {new Date().getFullYear()} {siteContent.profile.name}. Data Engineer & Solutions Architect.</p>
-        </footer>
-
       </main>
-    </>
+
+      <footer>
+        © {new Date().getFullYear()} {c.profile.name} · {c.profile.location}
+      </footer>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </div>
   );
 }
